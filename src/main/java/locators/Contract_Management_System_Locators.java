@@ -1,0 +1,175 @@
+package locators;
+
+import java.util.Map;
+
+import commonMethods.Testcases;
+import commonMethods.Utils;
+
+public interface Contract_Management_System_Locators{
+
+	Map<String, String> ExcelData = Utils.getDataAsMap(Testcases.conection_vale, "Contract_Management_System", "Reference_Name", Testcases.environmentName);
+	
+	public static String Containerised = ExcelData.get("Containerised");
+	public static String NonContainerised = ExcelData.get("NonContainerised");
+	public static String FMC = ExcelData.get("FMC");
+	public static String N_FMC = ExcelData.get("N_FMC");
+	public static String CustomerName = ExcelData.get("CustomerName");
+	public static String Select_Customer = ExcelData.get("Select_Customer");
+	public static String ClosePreRequest = ExcelData.get("ClosePreRequest");
+	public static String Commodity = ExcelData.get("Commodity");
+	public static String CommodityName_Input = ExcelData.get("CommodityName_Input");
+	public static String Select_Commoditiy = ExcelData.get("Select_Commoditiy");
+	public static String Contract_Commodity = ExcelData.get("Contract_Commodity");
+	public static String Add_Commodity = ExcelData.get("Add_Commodity");
+	public static String Grid_Contract_Commodity = ExcelData.get("Grid_Contract_Commodity");
+	public static String PortPair_Tab = ExcelData.get("PortPair_Tab");
+	public static String Eqp_Search = ExcelData.get("Eqp_Search");
+	public static String Contract_Management_System = ExcelData.get("Contract_Management_System");
+	public static String Contract_Management_System_CustomerName = ExcelData.get("Contract_Management_System_CustomerName");
+	public static String Contract_Management_System_Fmc = ExcelData.get("Contract_Management_System_Fmc");
+	public static String Contract_Management_System_Containerized = ExcelData.get("Contract_Management_System_Containerized");
+	public static String Contract_Management_System_Exit = ExcelData.get("Contract_Management_System_Exit");
+	public static String Contract_Management_System_Commodity = ExcelData.get("Contract_Management_System_Commodity");
+	public static String Contract_Management_System_Internal_Commodity = ExcelData.get("Contract_Management_System_Internal_Commodity");
+	public static String Contract_Management_System_Internal_Commodity_add = ExcelData.get("Contract_Management_System_Internal_Commodity_add");
+	public static String Contract_Management_System_port_pair = ExcelData.get("Contract_Management_System_port_pair");
+	public static String Contract_Management_System_Eqp_Type = ExcelData.get("Contract_Management_System_Eqp_Type");
+	public static String Contract_Management_System_Origin = ExcelData.get("Contract_Management_System_Origin");
+	public static String Contract_Management_System_Delivery = ExcelData.get("Contract_Management_System_Delivery");
+	public static String Contract_Management_System_OFR = ExcelData.get("Contract_Management_System_OFR");
+	public static String Contract_Management_System_weight = ExcelData.get("Contract_Management_System_weight");
+	public static String Contract_Management_System_Valied_from = ExcelData.get("Contract_Management_System_Valied_from");
+	public static String Contract_Management_System_Valied_to = ExcelData.get("Contract_Management_System_Valied_to");
+	public static String Contract_Management_System_Add = ExcelData.get("Contract_Management_System_Add");
+	public static String Contract_Management_System_export_Detention = ExcelData.get("Contract_Management_System_export_Detention");
+	public static String Contract_Management_System_export_Demurrage = ExcelData.get("Contract_Management_System_export_Demurrage");
+	public static String Contract_Management_System_import_Demurrage = ExcelData.get("Contract_Management_System_import_Demurrage");
+	public static String Contract_Management_System_import_Detention = ExcelData.get("Contract_Management_System_import_Detention");
+	public static String Free_days = ExcelData.get("Free_days");
+	public static String Contract_Management_System_save = ExcelData.get("Contract_Management_System_save");
+	public static String Contract_Management_System_General = ExcelData.get("Contract_Management_System_General");
+	public static String Contract_Management_System_Tariffs_of_General_Applicability = ExcelData.get("Contract_Management_System_Tariffs_of_General_Applicability");
+	public static String Contract_Management_System_Signatory_Name = ExcelData.get("Contract_Management_System_Signatory_Name");
+	public static String Contract_Management_System_Signatory_Title = ExcelData.get("Contract_Management_System_Signatory_Title");
+	public static String Contract_Management_System_Signature_Date = ExcelData.get("Contract_Management_System_Signature_Date");
+	public static String Contract_Management_System_status = ExcelData.get("Contract_Management_System_status");
+	public static String Contract_Management_System_contract = ExcelData.get("Contract_Management_System_contract");
+	public static String Contract_Management_System_Edit = ExcelData.get("Contract_Management_System_Edit");
+	public static String Contract_Management_System_Approved = ExcelData.get("Contract_Management_System_Approved");
+	public static String Contract_Management_System_Active = ExcelData.get("Contract_Management_System_Active");
+	public static String Contract_Management_System_Activity_close = ExcelData.get("Contract_Management_System_Activity_close");
+	public static String Contract_Management_System_NFMC = ExcelData.get("Contract_Management_System_NFMC");
+	public static String Contract_Management_System_Surcharge_rule = ExcelData.get("Contract_Management_System_Surcharge_rule");
+	public static String Contract_Management_System_Charge = ExcelData.get("Contract_Management_System_Charge");
+	public static String Contract_Management_System_backrond_color = ExcelData.get("Contract_Management_System_backrond_color");
+	public static String Contract_Management_System_Non_Containerized = ExcelData.get("Contract_Management_System_Non_Containerized");
+	public static String Contract_Management_System_Firstvalu = ExcelData.get("Contract_Management_System_Firstvalu");
+	public static String Contract_Management_System_Select_option = ExcelData.get("Contract_Management_System_Select_option");
+	public static String Contract_Management_System_All_option = ExcelData.get("Contract_Management_System_All_option");
+	public static String Contract_Management_System_All_option_add = ExcelData.get("Contract_Management_System_All_option_add");
+	public static String Contract_Management_System_RateCalc_Type = ExcelData.get("Contract_Management_System_RateCalc_Type");
+	public static String Contract_Management_System_file = ExcelData.get("Contract_Management_System_file");
+	public static String Contract_Management_System_File_Text = ExcelData.get("Contract_Management_System_File_Text");
+	public static String Contract_Management_System_Ok = ExcelData.get("Contract_Management_System_Ok");
+	public static String Contract_Management_System_Origin_seach = ExcelData.get("Contract_Management_System_Origin_seach");
+	public static String Contract_Management_System_Origin_seach_Input_field = ExcelData.get("Contract_Management_System_Origin_seach_Input_field");
+	public static String Contract_Management_System_Origin_select = ExcelData.get("Contract_Management_System_Origin_select");
+	public static String Contract_Management_System_Delivery_seach_Input_field = ExcelData.get("Contract_Management_System_Delivery_seach_Input_field");
+	public static String Surcharge_Serach = ExcelData.get("Surcharge_Serach");
+	public static String SelectAll_Surcharge = ExcelData.get("SelectAll_Surcharge");
+	public static String Add_Surcharge = ExcelData.get("Add_Surcharge");
+	public static String ValidTo = ExcelData.get("ValidTo");
+	public static String ValidFrom = ExcelData.get("ValidFrom");
+	public static String File_Button = ExcelData.get("File_Button");
+	public static String Remarks_Input = ExcelData.get("Remarks_Input");
+	public static String Remark_Ok = ExcelData.get("Remark_Ok");
+	public static String AMendment = ExcelData.get("AMendment");
+	public static String Contract_popup_Message = ExcelData.get("Contract_popup_Message");
+	public static String RateCal = ExcelData.get("RateCal");
+	public static String AddDimension = ExcelData.get("AddDimension");
+	public static String DG_Checkbox = ExcelData.get("DG_Checkbox");
+	public static String DG_Class = ExcelData.get("DG_Class");
+	public static String Add_DG_Class = ExcelData.get("Add_DG_Class");
+	public static String DGSelectButton = ExcelData.get("DGSelectButton");
+	public static String DGDetails1 = ExcelData.get("DGDetails1");
+	public static String DG_Ok = ExcelData.get("DG_Ok");
+	public static String OOG_Checkbox = ExcelData.get("OOG_Checkbox");
+	public static String Portpair1 = ExcelData.get("Portpair1");
+	public static String SelectButton = ExcelData.get("SelectButton");
+	public static String GrWt_Input = ExcelData.get("GrWt_Input");
+	public static String Length_Input = ExcelData.get("Length_Input");
+	public static String Width_Input = ExcelData.get("Width_Input");
+	public static String Height_Input = ExcelData.get("Height_Input");
+	public static String Quantity_Input = ExcelData.get("Quantity_Input");
+	public static String Package_description = ExcelData.get("Package_description");
+	public static String DimensionAdd = ExcelData.get("DimensionAdd");
+	public static String DimensionOk = ExcelData.get("DimensionOk");
+	public static String ImportExcel = ExcelData.get("ImportExcel");
+	public static String ImportInput = ExcelData.get("ImportInput");
+	public static String SelectSheet_dropdown1 = ExcelData.get("SelectSheet_dropdown1");
+	public static String SelectSheet_dropdown2 = ExcelData.get("SelectSheet_dropdown2");
+	public static String SelectSheet_dropdown3 = ExcelData.get("SelectSheet_dropdown3");
+	public static String SelectMainSheet = ExcelData.get("SelectMainSheet");
+	public static String SelectDGSheet = ExcelData.get("SelectDGSheet");
+	public static String SelectOOGSheet = ExcelData.get("SelectOOGSheet");
+	public static String LoadSheet_Main = ExcelData.get("LoadSheet_Main");
+	public static String LoadSheet_DG = ExcelData.get("LoadSheet_DG");
+	public static String LoadSheet_OOG = ExcelData.get("LoadSheet_OOG");
+	public static String Automap_Yes = ExcelData.get("Automap_Yes");
+	public static String Upload_Excel = ExcelData.get("Upload_Excel");
+	public static String ImportExcel_DG = ExcelData.get("ImportExcel_DG");
+	public static String ImportExcel_OOG = ExcelData.get("ImportExcel_OOG");
+	public static String Contract_Management_System_Add_Dimensions = ExcelData.get("Contract_Management_System_Add_Dimensions");
+	public static String Contract_Management_System_Gr_wt = ExcelData.get("Contract_Management_System_Gr_wt");
+	public static String Contract_Management_System_Length = ExcelData.get("Contract_Management_System_Length");
+	public static String Contract_Management_System_Width = ExcelData.get("Contract_Management_System_Width");
+	public static String Contract_Management_System_Height = ExcelData.get("Contract_Management_System_Height");
+	public static String Contract_Management_System_Quantity = ExcelData.get("Contract_Management_System_Quantity");
+	public static String Contract_Management_System_Add_Dimensions_add = ExcelData.get("Contract_Management_System_Add_Dimensions_add");
+	public static String Contract_Management_System_Add_Dimensions_add_ok = ExcelData.get("Contract_Management_System_Add_Dimensions_add_ok");
+	public static String Contract_Management_System_Add_Dimensions_add_package_Description = ExcelData.get("Contract_Management_System_Add_Dimensions_add_package_Description");
+	public static String Contract_Management_System_Add_Dimensions_add_package_Description_input = ExcelData.get("Contract_Management_System_Add_Dimensions_add_package_Description_input");
+	public static String PortpairGridCount = ExcelData.get("PortpairGridCount");
+	public static String RouteSch = ExcelData.get("RouteSch");
+	public static String RouteSch_Ok = ExcelData.get("RouteSch_Ok");
+	public static String BBLP_Option = ExcelData.get("BBLP_Option");
+	public static String Amount_field = ExcelData.get("Amount_field");
+	public static String CM_Remarks_Input = ExcelData.get("CM_Remarks_Input");
+	public static String CM_Remark_Ok = ExcelData.get("CM_Remark_Ok");
+	public static String Popup_Okay = ExcelData.get("Popup_Okay");
+	public static String Contract_Management_System_Commodity_val = ExcelData.get("Contract_Management_System_Commodity_val");
+	public static String AMD_Effective_Date = ExcelData.get("AMD_Effective_Date");
+	
+	//
+	public static String CMS_Cancel_Btn = ExcelData.get("CMS_Cancel_Btn");
+	public static String CMS_SaveAs_Btn = ExcelData.get("CMS_SaveAs_Btn");
+	public static String CMS_ContractNo_Capture = ExcelData.get("CMS_ContractNo_Capture");
+	public static String CMS_Verify_Duplicate_Table = ExcelData.get("CMS_Verify_Duplicate_Table");
+	public static String CMS_Verify_Duplicate_Table_row = ExcelData.get("CMS_Verify_Duplicate_Table_row");
+	public static String CMS_Verify_Duplicate_Table_Page = ExcelData.get("CMS_Verify_Duplicate_Table_Page");
+	
+	
+	//keerthiga(CMS locators)
+	public static String CMS_ItemNo_Value_Grid = ExcelData.get("CMS_ItemNo_Value_Grid");
+	public static String Cari_info_Signatory_Name = ExcelData.get("Cari_info_Signatory_Name");
+	public static String Cari_info_Signatory_Title = ExcelData.get("Cari_info_Signatory_Title");
+	public static String CMS_Carrier_Remarks_Field = ExcelData.get("CMS_Carrier_Remarks_Field");
+	//
+	public static String Log_Tab = ExcelData.get("Log_Tab");
+	public static String Log_ammendent_no= ExcelData.get("Log_ammendent_no");
+	public static String CMS_ammendment_gridrow= ExcelData.get("CMS_ammendment_gridrow");
+	public static String CMS_updated_amendment= ExcelData.get("CMS_updated_amendment");
+	public static String Cms_Choose_Btn= ExcelData.get("Cms_Choose_Btn");
+	public static String CMS_Addnamed_customer= ExcelData.get("CMS_Addnamed_customer");
+	public static String CMS_Aff_checkbox= ExcelData.get("CMS_Aff_checkbox");
+	public static String CMS_namedcutomer_table = ExcelData.get("CMS_namedcutomer_table");
+	public static String CMS_namedcutomer_row = ExcelData.get("CMS_namedcutomer_row");
+	public static String CMS_DG_Missing_window_Row = ExcelData.get("CMS_DG_Missing_window_Row");
+	public static String CMS_Rate_Request_No = ExcelData.get("CMS_Rate_Request_No");
+	public static String CMS_Rate_Reference_tab = ExcelData.get("CMS_Rate_Reference_tab");
+	public static String RR_Req_Type_Dropdown_select = ExcelData.get("RR_Req_Type_Dropdown_select");
+	public static String CMS_amd_number = ExcelData.get("CMS_amd_number");
+
+
+
+}

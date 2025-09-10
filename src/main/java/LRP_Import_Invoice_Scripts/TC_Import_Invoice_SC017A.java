@@ -1,0 +1,551 @@
+package LRP_Import_Invoice_Scripts;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
+import com.aventstack.extentreports.ExtentTest;
+
+import commonMethods.Keywords;
+
+
+
+public class TC_Import_Invoice_SC017A extends Keywords {
+
+	public void Import_Invoice_SC017A(WebDriver driver, ExtentTest test, ExtentTest test1, String selected_dataset,Map<String, String> Excel_data,String url) {
+
+		String testcase_Name = "TC_Import_Invoice_SC017A";
+		
+		
+
+
+		String Username = Excel_data.get("Username");
+		String Password = Excel_data.get("Password");
+		String AgencyUser = Excel_data.get("AgencyUser").trim();
+		String Import_Invoice_Module = Excel_data.get("Import_Invoice_Module");
+		String BL_Num = Excel_data.get("BL_Num");
+		String Condition = Excel_data.get("Condition");
+		String InvoiceReversal_Module = Excel_data.get("InvoiceReversal_Module");
+		String invoiceReversalRemarks = Excel_data.get("invoiceReversalRemarks");
+		String invoiceReversedPopup = Excel_data.get("invoiceReversedPopup");
+		String Global_search_value_Bl_No = Excel_data.get("Global_search_value_Bl_No").trim();
+		String Global_search_value_Bl_Number = Excel_data.get("Global_search_value_Bl_Number");
+		String BL_Retrive_from_Import_invoice = Excel_data.get("BL_Retrive_from_Import_invoice");
+		String service_input = Excel_data.get("service_input");
+		String vessel_code_input = Excel_data.get("vessel_code_input");
+		String voyage_code = Excel_data.get("voyage_code_input");
+		String Bound_code_input = Excel_data.get("Bound_code_input");
+		String BL_Retrive_Option_ImportDoc = Excel_data.get("BL_Retrive_Option_ImportDoc");
+		String BL_Filter_Type_Import_Doc = Excel_data.get("BL_Filter_Type_Import_Doc");
+		String Port_Code = Excel_data.get("Port_Code");
+		String Terminal_Code = Excel_data.get("Terminal_Code");
+		String Import_Doc_Customer_Type_Header = Excel_data.get("Import_Doc_Customer_Type_Header");
+		String Import_Doc_Customer_TypeValue = Excel_data.get("Import_Doc_Customer_TypeValue");
+		String Import_Doc_Customer_CodeHeader = Excel_data.get("Import_Doc_Customer_CodeHeader");
+		String Customer_Filter_Type = Excel_data.get("Customer_Filter_Type");
+		String Customer_Filter_Condition = Excel_data.get("Customer_Filter_Condition");
+		String importInvoiceSavedPopup = Excel_data.get("ImportInvoiceSavedPopup");
+		String ImportDocumentaion_Module = Excel_data.get("ImportDocumentaion_Module");
+		String Invoice_Table_Headers = Excel_data.get("ID_Invoice_Table_Headers");
+		String Invoice_Table_Name = Excel_data.get("Invoice_Table_Name");
+		String columnHeaders_manifestCharges = Excel_data.get("ColumnHeaders_manifestCharges");
+		String manifest_Charges_Table_Name_In = Excel_data.get("Manifest_Charges_Table_Name_In");
+		String columnHeaders_nonManifestCharges = Excel_data.get("ColumnHeaders_nonManifestCharges");
+		String non_Manifest_Table_Name_In = Excel_data.get("Non_Manifest_Table_Name_In");
+		String importInvoiceUpdatedPopup = Excel_data.get("ImportInvoiceUpdatedPopup");
+		String tax_ChargeCode = Excel_data.get("Tax_ChargeCode");
+		String reverse_Option = Excel_data.get("reverse_Option");
+
+
+		Extent_Start(testcase_Name, test, test1);
+
+		navigateUrl(driver, url);
+
+		LRP_Login(driver, Username, Password);
+
+		verifyMainMenu(driver);
+
+		Step_Start(1, "switch to import agency", test, test1);
+
+		SwitchProfile(driver, AgencyUser);
+
+		Step_End(1, "switch to import agency", test, test1);
+		
+		
+		Step_Start(2, ".open the import invoice module .", test, test1);
+
+		moduleNavigate(driver, Import_Invoice_Module);
+
+		Step_End(2, ".open the import invoice module .", test, test1);
+
+		Step_Start(3, "click the new button", test, test1);
+
+		newButton(driver);
+
+		Step_End(3, "click the new button", test, test1);
+
+		Step_Start(4, "click the by vessel/BL option", test, test1);
+
+		if (BL_Retrive_from_Import_invoice.equals("By BL Number")) {
+
+			Step_Start(4, " Click on BL NO Search and Paste the BL in the search and then load the BL.", test, test1);
+
+			waitForElement(driver, import_invoice_bl_search);
+			click(driver, import_invoice_bl_search);
+
+			globalValueSearchWindow(driver, Condition, Global_search_value_Bl_Number, BL_Num, "", "", "", "");
+
+			waitForElement(driver, import_invoice_bl);
+			String BL_Numberact = getAttribute(driver, import_invoice_bl, "value");
+			System.out.println(BL_Numberact);
+
+			Step_End(4, " Click on BL NO Search and Paste the BL in the search and then load the BL.", test, test1);
+
+		}
+
+		if (BL_Retrive_from_Import_invoice.equals("By Vessel")) {
+
+			Step_Start(4, "click the by vessel option", test, test1);
+
+			waitForElement(driver, by_vessels_select);
+			click(driver, by_vessels_select);
+
+			Step_End(4, "click the by vessel option", test, test1);
+			Step_Start(5, "enter the service in service field", test, test1);
+
+			waitForElement(driver, service_text);
+			sendKeys(driver, service_text, service_input);
+
+			Step_End(5, "enter the service in service field", test, test1);
+			Step_Start(6, "automatically service details has to be populated based on the given service", test, test1);
+
+			waitForElement(driver, vessels_code_input);
+
+			Step_End(6, "automatically service details has to be populated based on the given service", test, test1);
+			Step_Start(7, "select the serive ,vessel and voyage details for that bl", test, test1);
+
+			sendKeys(driver, vessels_code_input, vessel_code_input);
+			waitForElement(driver, voyage_code_input);
+			sendKeys(driver, voyage_code_input, voyage_code);
+			waitForElement(driver, bounnd_code_input);
+			sendKeys(driver, bounnd_code_input, Bound_code_input);
+
+			waitForElement(driver, Select_grid);
+			click(driver, Select_grid);
+
+			Step_End(7, "select the serive ,vessel and voyage details for that bl", test, test1);
+			Step_Start(8, "before click the customer field ", test, test1);
+
+			Step_Start(9,
+					"go the import documentation module retrieve the same bl and go to the customer tab --copy the consignee customer code or name ",
+					test, test1);
+
+			moduleNavigate(driver, ImportDocumentaion_Module);
+			if (BL_Retrive_Option_ImportDoc.equalsIgnoreCase("By_BL")) {
+
+				waitForElement(driver, SearchButton_Toolbar);
+				click(driver, SearchButton_Toolbar);
+
+				globalValueSearchWindow(driver, Condition, BL_Filter_Type_Import_Doc, BL_Num, "", "", "", "");
+
+			} else if (BL_Retrive_Option_ImportDoc.equalsIgnoreCase("By_Service")) {
+
+				newButton(driver);
+				waitForElement(driver, ID_servicename);
+				sendKeys(driver, ID_servicename, service_input);
+
+				sendKeys(driver, ID_grid_vesselcode, vessel_code_input);
+				sendKeys(driver, ID_grid_voyagecode, voyage_code);
+				sendKeys(driver, ID_grid_bound, Bound_code_input);
+				sendKeys(driver, ID_grid_portcode, Port_Code);
+
+				horizontalscroll(driver, grid_scroll, 300);
+				click(driver, ID_grid_terminal);
+				sendKeys(driver, ID_grid_terminal, Terminal_Code);
+				waitForElement(driver, service_grid_first_row);
+				click(driver, service_grid_first_row);
+
+				waitForElement(driver, service_select_btn);
+				click(driver, service_select_btn);
+
+				waitForElement(driver, ID_Show_Button);
+				click(driver, ID_Show_Button);
+			}
+
+			scrollBottom(driver);
+			waitForElement(driver, Customer_Tab);
+			click(driver, Customer_Tab);
+
+			waitForElement(driver, Customer_Table_Header);
+
+			List<Map<String, String>> ImportDoc_Customer_Tabledata = getTableData(driver, Customer_Table_Header,
+					Customer_Table_Row);
+			String CustomerCode = getValueByFirstColumnAndHeader(ImportDoc_Customer_Tabledata,
+					Import_Doc_Customer_Type_Header, Import_Doc_Customer_TypeValue, Import_Doc_Customer_CodeHeader);
+			scrollTop(driver);
+
+			Step_End(9,
+					"go the import documentation module retrieve the same bl and go to the customer tab --copy the consignee customer code or name ",
+					test, test1);
+
+			waitForElement(driver, Close_Current_tab);
+			click(driver, Close_Current_tab);
+
+			Step_Start(10, ".click the customer field and put the CN code or name", test, test1);
+
+			waitForElement(driver, customer_Search_Icon);
+			click(driver, customer_Search_Icon);
+
+			globalValueSearchWindow(driver, Customer_Filter_Condition, Customer_Filter_Type, CustomerCode, "", "", "",
+					"");
+
+			waitForElement(driver, BL_Show_click);
+			click(driver, BL_Show_click);
+
+			Step_End(11, "load the same Customer and click on SHow BL button", test, test1);
+
+		}
+
+		Step_Start(12, "select the draft and click the save button in tool bar", test, test1);
+
+		waitForElement(driver, importInvoice_Draft_Button);
+		click(driver, importInvoice_Draft_Button);
+
+		scrollTop(driver);
+		waitForElement(driver, SaveButton_ToolBar);
+		click(driver, SaveButton_ToolBar);
+
+		Step_End(12, "select the draft and click the save button in tool bar", test, test1);
+		Step_Start(13, "system has validate import invoice saved...click ok", test, test1);
+
+		waitForPopup(driver, popup_Message, importInvoiceSavedPopup);
+		String actualPopup = getText(driver, popup_Message);
+		if (actualPopup.equals(importInvoiceSavedPopup)) {
+
+			Extent_pass(driver,
+					"Matched || Expected popup : " + importInvoiceSavedPopup + " || Actual popup : " + actualPopup,
+					test, test1);
+			System.out.println(
+					"Matched || Expected popup : " + importInvoiceSavedPopup + " || Actual popup : " + actualPopup);
+			click(driver, popup_Message_Ok_Button);
+
+		} else {
+			System.out.println(
+					"Not Matched || Expected popup : " + importInvoiceSavedPopup + " || Actual popup : " + actualPopup);
+			Extent_fail(driver,
+					"Not Matched || Expected popup : " + importInvoiceSavedPopup + " || Actual popup : " + actualPopup,
+					test, test1);
+		}
+
+		Step_End(13, "system has validate import invoice saved...click ok", test, test1);
+		Step_Start(14, "click the edit button in tool bar", test, test1);
+
+		waitForElement(driver, Edit_Button_toolBar);
+		click(driver, Edit_Button_toolBar);
+
+		Step_End(14, "click the edit button in tool bar", test, test1);
+		Step_Start(15, "select the issued", test, test1);
+
+		waitForElement(driver, issued_Button);
+		click(driver, issued_Button);
+
+		Step_End(15, "select the issued", test, test1);
+		Step_Start(16, "click the save button in tool bar", test, test1);
+
+		scrollTop(driver);
+		waitForElement(driver, SaveButton_ToolBar);
+		click(driver, SaveButton_ToolBar);
+
+		Step_End(16, "click the save button in tool bar", test, test1);
+		Step_Start(17, "system has validate import invoice updated.click ok", test, test1);
+
+		waitForPopup(driver, popup_Message, importInvoiceUpdatedPopup);
+
+		actualPopup = getText(driver, popup_Message);
+
+		if (actualPopup.equals(importInvoiceUpdatedPopup)) {
+
+			Extent_pass(driver,
+					"Matched || Expected popup : " + importInvoiceUpdatedPopup + " || Actual popup : " + actualPopup,
+					test, test1);
+			System.out.println(
+					"Matched || Expected popup : " + importInvoiceUpdatedPopup + " || Actual popup : " + actualPopup);
+			click(driver, popup_Message_Ok_Button);
+
+		} else {
+			System.out.println("Not Matched || Expected popup : " + importInvoiceUpdatedPopup + " || Actual popup : "
+					+ actualPopup);
+			Extent_fail(driver, "Not Matched || Expected popup : " + importInvoiceUpdatedPopup + " || Actual popup : "
+					+ actualPopup, test, test1);
+		}
+
+		Step_End(17, "system has validate import invoice updated.click ok", test, test1);
+
+		Step_Start(18, "Go to Manifest Tab/Non Manifest Tab,Detention Tab,Storage Tab,\r\n"
+				+ "If Manifest/Non Manifest follow below Steps,", test, test1);
+		Step_Start(19,
+				"click on Manifest/Non Manifest Tab as per Test Data and CaptureValues (system has to refer only Charge details not for the tax related rows.)",
+				test, test1);
+
+		List<Map<String, String>> invoice_Tabledata = getTableData(driver, importInvoice_Table_Header,
+				importInvoice_Table_Row);
+
+		List<String> columnheaders_Invoice = splitAndExpand(Invoice_Table_Headers);
+
+		List<String> invoiceNumbers = getValuesByHeader(invoice_Tabledata, columnheaders_Invoice.get(0));
+
+		ArrayList<String> inv_Numbers = new ArrayList<String>();
+		for (int i = 0; i < invoiceNumbers.size(); i++) {
+			inv_Numbers.add(invoiceNumbers.get(i));
+		}
+
+		System.out.println("inv_Numbers : " + inv_Numbers);
+
+		String invNumber = invoiceNumbers.get(0);
+
+		String import_Invoice_Tabledata = TableDataForReport(driver, invoice_Tabledata, Invoice_Table_Name,
+				columnheaders_Invoice);
+
+		if (isDisplayed(driver, importInvoice_Table_Row)) {
+			System.out.println(
+					"Matched || Expected result is : Import Invoice Table should be displayed || Actual result is : Import Invoice Table is displayed ");
+			Extent_pass(driver,
+					"Matched || Expected result is : Import Invoice Table should be displayed || Actual result is : Import Invoice Table is displayed ",
+					test, test1);
+			Extent_pass(driver, "Matched || Expected : \n" + "<pre>" + import_Invoice_Tabledata + "</pre>", test,
+					test1);
+		} else {
+			System.out.println(
+					"Not Matched || Expected result is : Import Invoice Table should be displayed || Actual result is : Import Invoice Table is displayed ");
+			Extent_fail(driver,
+					"Not Matched || Expected result is : Import Invoice Table should be displayed || Actual result is : Import Invoice Table is displayed ",
+					test, test1);
+		}
+
+		waitForElement(driver, manifestCharges_Tab_IN);
+		click(driver, manifestCharges_Tab_IN);
+
+		waitForElement(driver, manifestCharges_Table_Rows_IN);
+		List<WebElement> total_Rows = listOfElements(driver, manifestCharges_Table_Rows_IN);
+		int manifestRows = total_Rows.size();
+
+		Extent_pass(driver, "Count of Manifest Charges in Import Invoice : " + manifestRows, test, test1);
+
+		List<Map<String, String>> manifestCharges_Tabledata = getTableData(driver, manifestCharges_Table_Columns_IN,
+				manifestCharges_Table_Rows_IN);
+
+		List<String> manifestCharges_headers = splitAndExpand(columnHeaders_manifestCharges);
+
+		ArrayList<String> manifest_ChargeCode = new ArrayList<String>();
+		List<String> manifest_Values = getValuesByHeader(manifestCharges_Tabledata, "Charge Code");
+
+		for (int i = 0; i < manifest_Values.size(); i++) {
+
+			System.out.println("manifest_Values : " + manifest_Values);
+			manifest_ChargeCode.add(manifest_Values.get(i));
+
+		}
+
+		System.out.println("manifest_ChargeCode : " + manifest_ChargeCode);
+
+		List<String> inv_Amount = getValuesByHeader(manifestCharges_Tabledata, "Invoice Amount");
+
+		ArrayList<String> invoice_Amount = new ArrayList<String>();
+
+		for (int i = 0; i < inv_Amount.size(); i++) {
+			invoice_Amount.add(inv_Amount.get(i));
+		}
+		System.out.println("Invoice Amount : " + invoice_Amount);
+
+		String manifest_Charges_Tabledata = TableDataForReport(driver, manifestCharges_Tabledata,
+				manifest_Charges_Table_Name_In, manifestCharges_headers);
+
+		if (isDisplayed(driver, manifestCharges_Table_Rows_IN)) {
+
+			System.out.println(
+					"Matched || Expected result is : Manifest Charges Table should be displayed in Import Invoice Manifest Charges Tab || Actual result is : Manifest Charges Table is displayed in Import Invoice Manifest Charges Tab ");
+			Extent_pass(driver,
+					"Matched || Expected result is : Manifest Charges Table should be displayed in Import Invoice Manifest Charges Tab || Actual result is : Manifest Charges Table is displayed in Import Invoice Manifest Charges Tab",
+					test, test1);
+
+			System.out.println("Matched || Manifest Charges Table is displayed in Import Invoice Manifest Charges Tab");
+			Extent_pass(driver, "Matched || Expected : \n" + "<pre>" + manifest_Charges_Tabledata + "</pre>", test,
+					test1);
+		} else {
+			System.out.println(
+					"Matched || Expected result is : Manifest Charges Table should be displayed in Import Invoice Manifest Charges Tab || Actual result is : Manifest Charges Table is not displayed in Import Invoice Manifest Charges Tab ");
+			Extent_fail(driver,
+					"Matched || Expected result is : Manifest Charges Table should be displayed in Import Invoice Manifest Charges Tab || Actual result is : Manifest Charges Table is not displayed in Import Invoice Manifest Charges Tab",
+					test, test1);
+		}
+
+		waitForElement(driver, nonManifestCharges_Tab_IN);
+		click(driver, nonManifestCharges_Tab_IN);
+
+		waitForElement(driver, nonManifestCharges_Table_Rows_IN);
+		List<WebElement> total_Rows_Non_Manifest = listOfElements(driver, nonManifestCharges_Table_Rows_IN);
+		int rows_Non_Manifest_Tax = total_Rows_Non_Manifest.size();
+
+		Extent_pass(driver, "Count of Non Manifest Charges with tax in Import Invoice : " + rows_Non_Manifest_Tax, test,
+				test1);
+		waitForElement(driver, nonManifestCharges_Table_Rows_IN);
+
+		List<Map<String, String>> nonManifestCharges_Tabledata = getTableData(driver,
+				nonManifestCharges_Table_Columns_IN, nonManifestCharges_Table_Rows_IN);
+
+		List<String> nonManifestCharges_headers = splitAndExpand(columnHeaders_nonManifestCharges);
+
+		String non_Manifest_Tabledata = TableDataForReport(driver, nonManifestCharges_Tabledata,
+				non_Manifest_Table_Name_In, nonManifestCharges_headers);
+
+		ArrayList<String> non_Manifest_ChargeCode = new ArrayList<String>();
+		List<String> non_Manifest_Values = getValuesByHeader(nonManifestCharges_Tabledata, "Charge Code");
+
+//		int rows_Non_Manifest = 0;
+		for (int i = 0; i < non_Manifest_Values.size(); i++) {
+
+			System.out.println("manifest_Values : " + non_Manifest_Values);
+
+			if (!non_Manifest_Values.get(i).equals(tax_ChargeCode)) {
+				non_Manifest_ChargeCode.add(non_Manifest_Values.get(i));
+//				rows_Non_Manifest++;
+			}
+		}
+
+		System.out.println("non_Manifest_ChargeCode : " + non_Manifest_ChargeCode);
+
+		List<String> inv_Amount_Non_Manifest = getValuesByHeader(nonManifestCharges_Tabledata, "Invoice Amount");
+
+		ArrayList<String> invoice_Amount_Non_Manifest = new ArrayList<String>();
+
+		for (int i = 0; i < inv_Amount_Non_Manifest.size(); i++) {
+			invoice_Amount_Non_Manifest.add(inv_Amount_Non_Manifest.get(i));
+		}
+		System.out.println("Invoice Amount : " + invoice_Amount_Non_Manifest);
+
+		if (isDisplayed(driver, nonManifestCharges_Table_Rows_IN)) {
+			System.out.println(
+					"Matched || Expected result is : Non Manifest Charges Table should be displayed in Import Invoice Non Manifest Charges Tab || Actual result is : Non Manifest Charges Table is displayed in Import Invoice Non Manifest Charges Tab ");
+			Extent_pass(driver,
+					"Matched || Expected result is : Non Manifest Charges Table should be displayed in Import Invoice Non Manifest Charges Tab || Actual result is : Non Manifest Charges Table is displayed in Import Invoice Non Manifest Charges Tab",
+					test, test1);
+			Extent_pass(driver, "Matched || Expected : \n" + "<pre>" + non_Manifest_Tabledata + "</pre>", test, test1);
+		} else {
+			System.out.println(
+					"Not Matched || Expected result is : Non Manifest Charges Table should be displayed in Import Invoice Non Manifest Charges Tab || Actual result is : Non Manifest Charges Table is not displayed in Import Invoice Non Manifest Charges Tab ");
+			Extent_pass(driver,
+					"Not Matched || Expected result is : Non Manifest Charges Table should be displayed in Import Invoice Non Manifest Charges Tab || Actual result is : Non Manifest Charges Table is not displayed in Import Invoice Non Manifest Charges Tab",
+					test, test1);
+		}
+
+		
+		waitForElement(driver, Close_Current_tab);
+		click(driver, Close_Current_tab);
+		
+		if(reverse_Option.equalsIgnoreCase("Yes")) {
+		
+		Step_Start(23, "once saved the import issued invoice.open the invoice reversal module ", test, test1);
+
+		moduleNavigate(driver, InvoiceReversal_Module);
+
+		Step_End(23, "once saved the import issued invoice.open the invoice reversal module ", test, test1);
+
+		Step_Start(24, "click the new button", test, test1);
+
+		newButton(driver);
+
+		Step_End(24, "click the new button", test, test1);
+
+		Step_Start(25, "load the same bl no or invoice no from import invoice in invoice reversal module", test, test1);
+
+		Step_Start(26, "select the bl no and click the show button", test, test1);
+
+		waitForElement(driver, invoiceNo_SearchButton);
+		click(driver, invoiceNo_SearchButton);
+
+		globalValueSearchWindow(driver, Condition, Global_search_value_Bl_No, invNumber, "", "", "", "");
+
+		waitForElement(driver, invoiceReversal_Show_Button);
+		click(driver, invoiceReversal_Show_Button);
+
+		Step_End(25, "load the same bl no or invoice no from import invoice in invoice reversal module", test, test1);
+
+		Step_End(26, "select the bl no and click the show button", test, test1);
+
+		Step_Start(27, "in below grid invoice details has to be shown ", test, test1);
+
+		waitForElement(driver, inv_Reversal_Table_Header);
+		List<Map<String, String>> invoice_Details_Table = getTableData(driver, inv_Reversal_Table_Header,
+				invoiceReversal_Table_Rows);
+
+		List<String> invoice_Numbers = getValuesByHeader(invoice_Details_Table, "Invoice No");
+
+		System.out.println("INVOICE NUMBERS SHOWN IN THE GRID ARE :" + invoice_Numbers);
+
+		Step_End(27, "in below grid invoice details has to be shown ", test, test1);
+
+		Step_Start(28, "select the invoice no and enter the reversal reason in below grid", test, test1);
+
+		waitForElement(driver, invoice_Num_Txtfield);
+		String invoice_Number = getAttribute(driver, invoice_Num_Txtfield, "value");
+
+		String select_Row = String.format(import_Reversal_Confirmed_Row, invoice_Number);
+
+		waitForElement(driver, select_Row);
+		click(driver, select_Row);
+
+		click(driver, invoiceReversal_Remarks_TextArea);
+		sendKeys(driver, invoiceReversal_Remarks_TextArea, invoiceReversalRemarks);
+
+		System.out.println("invoice number is: " + invoice_Number);
+
+		Step_End(28, "select the invoice no and enter the reversal reason in below grid", test, test1);
+
+		Step_Start(29, "click the save button", test, test1);
+
+		waitForElement(driver, SaveButton_ToolBar);
+		click(driver, SaveButton_ToolBar);
+
+		Step_End(29, "click the save button", test, test1);
+
+		Step_Start(30, "click yes", test, test1);
+
+		waitForDisplay(driver, popup_Message_Yes_Button);
+		if (isDisplayed(driver, popup_Message_Yes_Button)) {
+			click(driver, popup_Message_Yes_Button);
+		}
+
+		Step_End(30, "click yes", test, test1);
+
+		Step_Start(31, "system has validate the invoice reversed.", test, test1);
+
+		waitForPopup(driver, popup_Message, invoiceReversedPopup);
+		String actualReversedPopup = getText(driver, popup_Message);
+
+		if (actualReversedPopup.equals(invoiceReversedPopup)) {
+			Extent_pass(driver,
+					"Matched || Expected Popup : " + invoiceReversedPopup + " Actual Popup : " + actualReversedPopup,
+					test, test1);
+			System.out.println(
+					"Matched || Expected Popup : " + invoiceReversedPopup + " Actual Popup : " + actualReversedPopup);
+			click(driver, popup_Message_Ok_Button);
+		} else {
+			System.out.println("Not Matched || Expected Popup : " + invoiceReversedPopup + " Actual Popup : "
+					+ actualReversedPopup);
+			Extent_fail(driver, "Not Matched || Expected Popup : " + invoiceReversedPopup + " Actual Popup : "
+					+ actualReversedPopup, test, test1);
+		}
+
+		Step_End(31, "system has validate the invoice reversed.", test, test1);
+		
+		}
+		Extent_completed(testcase_Name, test, test1);
+		
+		
+		
+	}
+
+}
